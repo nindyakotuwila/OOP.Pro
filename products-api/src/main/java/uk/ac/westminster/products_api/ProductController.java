@@ -1,43 +1,40 @@
+
 package uk.ac.westminster.products_api;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-import uk.ac.westminster.products_api.ProductService;
-
 import java.util.List;
 
 @RestController
 public class ProductController {
-    @Autowired
-    private ProductService productService;
 
+    private final ProductService productService;
+
+    // Constructor injection
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
+
+    // Get all products
     @GetMapping("/products")
     public List<Product> getAllProducts() {
-        return productService.getAllProducts();
+        return productService.findAll();
     }
 
+    // Get product by ID
     @GetMapping("/products/{id}")
     public Product getProductById(@PathVariable Long id) {
-        return productService.getProductById(id).orElse(null);
+        return productService.findById(id);
     }
-    // Temporary: Product is abstract, so accept a concrete DigitalProduct.
-    @PostMapping
-    public DigitalProduct createProduct(
-            @RequestBody DigitalProduct product) {
-        return productService.createProduct(product);
+
+    // Create a new product
+    @PostMapping("/products")
+    public Product createProduct(@RequestBody DigitalProduct product) {
+        return productService.addProduct(product);
     }
+
+    // Delete product by ID
     @DeleteMapping("/products/{id}")
     public void deleteProduct(@PathVariable Long id) {
         productService.deleteProduct(id);
-    }
-
-    @GetMapping("/products/search")
-    public List<Product> search(@RequestParam String name) {
-        return productService.findByName(name);
-    }
-
-    @GetMapping("/products/summaries")
-    public List<String> getAllSummaries() {
-        return productService.getAllSummaries();
     }
 }

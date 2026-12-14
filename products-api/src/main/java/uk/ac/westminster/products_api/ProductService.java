@@ -1,70 +1,34 @@
-
 package uk.ac.westminster.products_api;
 
 import org.springframework.stereotype.Service;
-import java.util.ArrayList;
+import uk.ac.westminster.repository.ProductRepository;
+
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class ProductService {
-    private List<Product> products = new ArrayList<>();
-    private Long nextId = 1L;
 
-    public ProductService() {
+    private final ProductRepository repository;
 
-        products.add(new DigitalProduct(
-                1L, "Java Programming Course", 2500.00,
-                "https://example.com/java-course", 50.0
-        ));
-
-        products.add(new PhysicalProduct(
-                2L, "Laptop", 250000.00,
-                2.5, "35 x 25 x 2 cm"
-        ));
-
-        nextId = 3L;
+    public ProductService(ProductRepository repository) {
+        this.repository = repository;
     }
 
-    public List<Product> getAllProducts() {
-        return products;
+    public List<Product> findAll() {
+        return repository.findAll();
+    }
+
+    public Product findById(Long id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new ProductNotFoundException(id));
     }
 
     public Product addProduct(Product product) {
-        product.setId(nextId++);
-        products.add(product);
-        return product;
-    }
-
-    public Optional<Product> getProductById(Long id) {
-        return products.stream()
-                .filter(p -> p.getId().equals(id))
-                .findFirst();
+        return repository.save(product);
     }
 
     public void deleteProduct(Long id) {
-        products.removeIf(p -> p.getId().equals(id));
-    }
-
-    public List<Product> findByName(String name) {
-        return products.stream()
-                .filter(p -> p.getName().contains(name))
-                .toList();
-    }
-
-    public DigitalProduct createProduct(DigitalProduct product) {
-        products.add(product);
-        return product;
-    }
-
-    // Get summaries of all products
-    public List<String> getAllSummaries() {
-        List<String> summaries = new ArrayList<>();
-
-        for (Product p : products) {
-            summaries.add(p.getSummary());
-        }
-
-        return summaries;
+        findById(id);
+        repository.deleteById(id);
     }
 }
