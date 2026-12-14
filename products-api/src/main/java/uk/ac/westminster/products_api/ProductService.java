@@ -10,6 +10,17 @@ public class ProductService {
     private List<Product> products = new ArrayList<>();
     private Long nextId = 1L;
 
+    public ProductService() {
+
+        products.add(new DigitalProduct(1L, "Java Programming Course", 2500.00, "https://example.com/java-course",50.0));
+
+        products.add(new PhysicalProduct(
+                2L, "Laptop", 250000.00, 2.5, "35 x 25 x 2 cm"
+        ));
+
+        nextId = 3L;
+    }
+
     public List<Product> getAllProducts() {
         return products;
     }
