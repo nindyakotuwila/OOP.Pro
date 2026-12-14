@@ -1,0 +1,28 @@
+
+@startuml
+
+class Customer {
+  - id : Long
+  - name : String
+  - address : Address
+
+  + Customer()
+  + getId() : Long
+  + getName() : String
+  + getAddress() : Address
+}
+
+class Address {
+  - street : String
+  - city : String
+  - postCode : String
+
+  + Address()
+  + getStreet() : String
+  + getCity() : String
+  + getPostCode() : String
+}
+
+Customer --> Address
+
+@enduml
