@@ -20,11 +20,12 @@ public class ProductController {
     public Product getProductById(@PathVariable Long id) {
         return productService.getProductById(id).orElse(null);
     }
-    @PostMapping("/products")
-    public Product addProduct(@RequestBody Product product) {
-        return productService.addProduct(product);
+    // Temporary: Product is abstract, so accept a concrete DigitalProduct.
+    @PostMapping
+    public DigitalProduct createProduct(
+            @RequestBody DigitalProduct product) {
+        return productService.createProduct(product);
     }
-
     @DeleteMapping("/products/{id}")
     public void deleteProduct(@PathVariable Long id) {
         productService.deleteProduct(id);
@@ -33,5 +34,10 @@ public class ProductController {
     @GetMapping("/products/search")
     public List<Product> search(@RequestParam String name) {
         return productService.findByName(name);
+    }
+
+    @GetMapping("/products/summaries")
+    public List<String> getAllSummaries() {
+        return productService.getAllSummaries();
     }
 }

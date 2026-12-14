@@ -1,3 +1,4 @@
+
 package uk.ac.westminster.products_api;
 
 import org.springframework.stereotype.Service;
@@ -12,10 +13,14 @@ public class ProductService {
 
     public ProductService() {
 
-        products.add(new DigitalProduct(1L, "Java Programming Course", 2500.00, "https://example.com/java-course",50.0));
+        products.add(new DigitalProduct(
+                1L, "Java Programming Course", 2500.00,
+                "https://example.com/java-course", 50.0
+        ));
 
         products.add(new PhysicalProduct(
-                2L, "Laptop", 250000.00, 2.5, "35 x 25 x 2 cm"
+                2L, "Laptop", 250000.00,
+                2.5, "35 x 25 x 2 cm"
         ));
 
         nextId = 3L;
@@ -45,5 +50,21 @@ public class ProductService {
         return products.stream()
                 .filter(p -> p.getName().contains(name))
                 .toList();
+    }
+
+    public DigitalProduct createProduct(DigitalProduct product) {
+        products.add(product);
+        return product;
+    }
+
+    // Get summaries of all products
+    public List<String> getAllSummaries() {
+        List<String> summaries = new ArrayList<>();
+
+        for (Product p : products) {
+            summaries.add(p.getSummary());
+        }
+
+        return summaries;
     }
 }
